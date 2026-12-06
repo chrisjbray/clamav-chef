@@ -51,6 +51,7 @@ class Chef
             execute 'Ensure virus definitions exist so clamd can start' do
               command 'freshclam'
               creates ::File.join(clamav_data_dir, 'main.cvd')
+              not_if { ::File.exist?(::File.join(clamav_data_dir, 'main.cld')) }
             end
           end
           service send("#{new_resource.service_name}_service_name") do

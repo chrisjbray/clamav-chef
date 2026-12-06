@@ -1,0 +1,1 @@
+- [x] Treat `main.cld` as an installed database before starting clamd.
